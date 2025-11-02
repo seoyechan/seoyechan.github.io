@@ -5,7 +5,22 @@ const nextConfig = {
   
   // 이미지 최적화 설정
   images: {
-    domains: ['localhost'],
+    domains: [
+      'localhost',
+      'api.nowentory.com',
+      'www.cochan.co.kr',
+      'cochan.co.kr'
+    ],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+      },
+    ],
   },
   
   // 환경 변수 설정

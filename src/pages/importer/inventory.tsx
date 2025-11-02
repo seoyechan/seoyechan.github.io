@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { InventoryStatus } from '@/components/feature/InventoryStatus';
 import { Pagination } from '@/components/feature/Pagination';
-import { InventoryItem } from '@/components/feature/InventoryStatus/InventoryStatus';
+import { InventoryItem as UIInventoryItem } from '@/components/feature/InventoryStatus/InventoryStatus';
 import { apiClient } from '@/lib/api';
-import { InventoryProduct } from '@/types/api';
+import { InventoryProduct, InventoryItem } from '@/types/api';
 
 export default function InventoryPage() {
   
@@ -18,49 +18,49 @@ export default function InventoryPage() {
   const [error, setError] = useState<string>('');
 
   // 서버 데이터를 UI 형식으로 변환하는 함수
+  // 서버에서 이미 옵션별로 펼쳐진 형태로 데이터를 반환하므로 그대로 변환
   const transformServerDataToUI = (products: InventoryProduct[]): InventoryItem[] => {
     const items: InventoryItem[] = [];
     let itemCode = 1;
 
     products.forEach(product => {
-      product.options.forEach(option => {
-        items.push({
-          itemCode: itemCode++,
-          prodCode: product.prodCode,
-          prodName: product.prodName,
-          mainCategory: product.groupName, // 대분류
-          subCategory: product.subgroupName, // 소분류
-          imageUrl: product.imageUrl,
-          colorName: option.colorName,
-          sizeName: option.sizeName,
-          stockQty: option.stockQty,
-          costPrice: option.costPrice,
-          remarks: option.stockStatus,
-          // 추가 저장 필드들
-          comCode: product.comCode,
-          comName: product.comName,
-          groupCode: product.groupCode,
-          subgroupCode: product.subgroupCode,
-          brandCode: product.brandCode,
-          brandName: product.brandName,
-          materialCode: product.materialCode,
-          materialName: product.materialName,
-          assemblyRequired: product.assemblyRequired,
-          assemblyRequiredName: product.assemblyRequiredName,
-          baseAssemblyCost: product.baseAssemblyCost,
-          statusCode: product.statusCode,
-          statusName: product.statusName,
-          companyProdCode: product.companyProdCode,
-          optionCode: option.optionCode,
-          colorCode: option.colorCode,
-          sizeCode: option.sizeCode,
-          assemblyCost: option.assemblyCost,
-          stockStatus: option.stockStatus,
-          regiUser: option.regiUser,
-          regiDate: option.regiDate,
-          modiUser: option.modiUser,
-          modiDate: option.modiDate
-        });
+      // 서버에서 이미 옵션별로 펼쳐진 형태로 반환되므로 직접 변환
+      items.push({
+        itemCode: itemCode++,
+        prodCode: product.prodCode,
+        prodName: product.prodName,
+        mainCategory: product.groupName, // 대분류
+        subCategory: product.subgroupName, // 소분류
+        imageUrl: product.imageUrl,
+        colorName: product.colorName,
+        sizeName: product.sizeName,
+        stockQty: product.stockQty,
+        costPrice: product.costPrice,
+        remarks: product.stockStatus,
+        // 추가 저장 필드들
+        comCode: product.comCode,
+        comName: product.comName,
+        groupCode: product.groupCode,
+        subgroupCode: product.subgroupCode,
+        brandCode: product.brandCode,
+        brandName: product.brandName,
+        materialCode: product.materialCode,
+        materialName: product.materialName,
+        assemblyRequired: product.assemblyRequired,
+        assemblyRequiredName: product.assemblyRequiredName,
+        baseAssemblyCost: product.baseAssemblyCost,
+        statusCode: product.statusCode,
+        statusName: product.statusName,
+        companyProdCode: product.companyProdCode,
+        optionCode: product.optionCode,
+        colorCode: product.colorCode,
+        sizeCode: product.sizeCode,
+        assemblyCost: product.assemblyCost,
+        stockStatus: product.stockStatus,
+        regiUser: product.regiUser,
+        regiDate: product.regiDate,
+        modiUser: product.modiUser,
+        modiDate: product.modiDate
       });
     });
 

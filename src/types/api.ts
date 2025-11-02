@@ -373,7 +373,7 @@ export interface InventoryProduct {
   brandCode: string;
   brandName: string | null;
   materialCode: string;
-  materialName: string;
+  materialName: string | null;
   imageUrl: string;
   assemblyRequired: 'Y' | 'N';
   assemblyRequiredName: string;
@@ -381,7 +381,18 @@ export interface InventoryProduct {
   statusCode: string;
   statusName: string;
   companyProdCode: string;
-  options: InventoryOption[];
+  // 옵션 정보 (서버에서 이미 펼쳐진 형태로 반환)
+  optionCode: number;
+  colorCode: string;
+  colorName: string;
+  sizeCode: string | null;
+  sizeName: string;
+  costPrice: number;
+  assemblyCost: number;
+  stockQty: number;
+  stockStatus: string;
+  // 옵션 배열 (레거시, null일 수 있음)
+  options: InventoryOption[] | null;
   regiUser: string;
   regiDate: string;
   modiUser: string | null;
@@ -425,7 +436,7 @@ export interface InventoryItem {
   brandCode?: string;
   brandName?: string | null;
   materialCode?: string;
-  materialName?: string;
+  materialName?: string | null;
   assemblyRequired?: 'Y' | 'N';
   assemblyRequiredName?: string;
   baseAssemblyCost?: number;
