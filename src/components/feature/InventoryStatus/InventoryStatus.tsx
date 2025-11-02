@@ -222,20 +222,15 @@ export const InventoryStatus = ({
                     {item.stockQty.toLocaleString()}개
                   </div>
                   <div className="text-sm text-gray-500">
-                    안전재고: {item.safeStockQty.toLocaleString()}개
+                    재고 상태: {stockInfo.label}
                   </div>
                 </div>
               </div>
 
               <div className="mt-3">
-                <div className="flex items-center justify-between text-xs text-gray-500">
+                <div className="flex items-center justify-between text-xs text-gray-500 mb-1">
                   <span>재고 수준</span>
-                  <span>
-                    {item.stockQty > 0 
-                      ? `${Math.round((item.stockQty / (item.safeStockQty || 1)) * 100)}%`
-                      : '0%'
-                    }
-                  </span>
+                  <span>{stockInfo.label}</span>
                 </div>
                 <div className="mt-1 w-full bg-gray-200 rounded-full h-2">
                   <div
@@ -246,7 +241,7 @@ export const InventoryStatus = ({
                       stockInfo.status === 'normal' && 'bg-green-500'
                     )}
                     style={{
-                      width: `${Math.min(100, Math.max(0, (item.stockQty / (item.safeStockQty || 1)) * 100))}%`
+                      width: `${stockInfo.status === 'out_of_stock' ? 0 : stockInfo.status === 'low_stock' ? 30 : 100}%`
                     }}
                   />
                 </div>
